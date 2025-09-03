@@ -1,0 +1,284 @@
+<!-- <div class="container-fluid">
+  
+   
+    <div class="form-row">
+        <div class="text-start">
+            <h4 class="head"> All Shipments Updates</h4>
+        </div>
+        <div class="text-end">
+            <i class="fas fa-arrow-down"></i> 
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="col-sm-4">
+
+        </div>
+        <div class="col-sm-2">
+            
+        </div>
+        <div class="col-sm-6">
+            
+        </div>
+    </div>
+
+</div> -->
+<!-- <div class="container mt-5">
+
+    <div class="card card-default">
+<h4 class="text-center">All Shipment Updates</h4>
+    <div class="timeline mt-4">
+        <div class="timeline-item">
+            <div class="icon"><i class="fa fa-check"></i></div>
+            <div class="content">
+                <strong class="delivered">Delivered</strong>
+                <p>Service Area: SYDNEY - AUSTRALIA</p>
+                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+            </div>
+        </div>
+        <div class="timeline-item">
+         
+            <div class="content">
+                <strong>Shipment is out with courier for delivery</strong>
+                <p>SYDNEY - AUSTRALIA</p>
+                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+            </div>
+        </div>
+        <div class="timeline-item">
+         
+            <div class="content">
+                <strong>Arrived at DHL Delivery Facility</strong>
+                <p>SYDNEY - AUSTRALIA</p>
+                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+            </div>
+        </div>
+        <div class="timeline-item">
+          
+            <div class="content">
+                <strong>Shipment has departed from DHL facility</strong>
+                <p>SYDNEY - AUSTRALIA</p>
+                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+            </div>
+        </div>
+        <div class="timeline-item">
+       
+            <div class="content">
+                <strong>Processed at SYDNEY</strong>
+                <p>SYDNEY - AUSTRALIA</p>
+                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+            </div>
+        </div>
+        <div class="timeline-item">
+        
+            <div class="content">
+                <strong>Clearance processing complete</strong>
+                <p>SYDNEY - AUSTRALIA</p>
+                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+            </div>
+        </div>
+        <div class="timeline-item">
+         
+            <div class="content">
+                <strong>Arrived at DHL Sort Facility</strong>
+                <p>SYDNEY - AUSTRALIA</p>
+                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+            </div>
+        </div>
+    </div>
+    </div>
+    
+</div> -->
+
+
+<div class="container mt-5" >
+<div class="border out">
+      <div class="d-flex justify-content-between align-items-center  p-3 ship">
+        <h4 class="mb-0 " style="color: #216579;">All Shipments Updates</h4>
+        <i class="fa-solid fa-angle-down fs-5"></i>
+      </div>
+      <div class="spinner-container mt-5" style="text-align: center;">
+        <i class="fa fa-spinner fa-spin"
+        *ngIf="save_spin" style="font-size: 50px;align-items: center;color: #216579;"></i>
+      </div>         
+      <div class="timeline mt-5"  *ngIf="!save_spin">
+        
+        <div *ngFor="let item of trackingdata; let i = index" class="timeline-item" [ngStyle]="{'margin-top': i === 0 ? '-0.5rem' : '-2rem'}">
+                        <div class="timeline-left">
+                        
+                          <strong>{{ item.Transit_Date || 'DATE PLACEHOLDER' }}</strong>
+                          <p class="ori" >{{ item.ScanTime || 'TIME PLACEHOLDER' }}</p>
+                        </div>
+                      
+                        <div class="triangle-icon">
+                     
+                          <i 
+                            *ngIf="trackingdata[i + 1]?.Ctn_Status?.toLowerCase() === 'delivered'; else triangle" 
+                            class="ri-check-line icon" 
+                          ></i>
+                          <ng-template #triangle >
+                            <i class="ri-triangle-line"></i>
+                          </ng-template>
+                        </div>
+                      
+                        <div class="line-top"></div>
+                        <div class="line-bottom"></div>
+                      
+                        <div class="timeline-right">
+                          <div class="content">
+
+                            <strong>
+                                <span>
+                                    <ng-container [ngSwitch]="item.Ctn_Status?.toLowerCase()">
+                                      <i *ngSwitchCase="'out_for_next_station'" class="ri-route-line p-2"   [ngStyle]="{'color': item.Ctn_Status === 'Out_For_Next_Station' ? '#17a2b8' : ''}" ></i>
+                                      <i *ngSwitchCase="'hawb booked at origin'" class="ri-file-edit-line p-2"   [ngStyle]="{'color': item.Ctn_Status === 'HAWB Booked At Origin' ? '#ffc107' : ''}"></i>
+                                      <i *ngSwitchCase="'delivered'" class="ri-check-double-line p-2"   [ngStyle]="{'color': item.Ctn_Status === 'Delivered' ? '#28a745' : ''}"></i>
+                                     
+                                      <i *ngSwitchDefault class="ri-information-line p-2"></i>
+                                    </ng-container>
+                                  </span>  
+                                {{ item.Operation }}</strong>
+                            <p class="ori">{{ item.Origin }} - {{ item.Destination }}</p>
+                            <p >Box No  :  {{ item.Carton_No }} </p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                    <!-- <div class="timeline-item">
+                        <div class="timeline-left">
+                            <div class="hh">TUESDAY</div>
+                            <p style="font-weight: bold;">11 MARCH 2025</p>
+                            <div class="hh">8:12 am(UTC+11:00)</div>
+                        </div>
+                        <div class="icon"><i class="fas fa-check"></i></div>
+                        <div class="line-top"></div>
+                        <div class="line-bottom"></div>
+                        <div class="timeline-right">
+                            <div class="content">
+                                <strong class="delivered" *ngFor="let item of trackingdata">{{item.Ctn_Status}}</strong>
+                                <p  *ngFor="let item of trackingdata">Service Area: {{item.Origin}} - {{item.Destination}}</p>
+                                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+                            </div>
+                        </div>
+                    </div>
+            <hr style="margin-top: -3rem;">
+                 
+                    <div class="timeline-item" style="margin-top: -0.5rem;">
+                        <div class="timeline-left">
+                            <div class="hh">TUESDAY</div>
+                            <p style="font-weight: bold;">11 MARCH 2025</p>
+                            <div class="hh">7:12 am(UTC+11:00)</div>
+                        </div>
+                        <div class="triangle-icon"><i class="ri-triangle-line"></i>
+                    </div>
+                        <div class="line-top"></div>
+                        <div class="line-bottom"></div>
+                        <div class="timeline-right">
+                            <div class="content">
+                                <strong>Shipment is out with courier for delivery</strong>
+                                <p>SYDNEY - AUSTRALIA</p>
+                                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+                            </div>
+                        </div>
+                    </div>
+        
+                    <div class="timeline-item" style="margin-top: -2rem;">
+                        <div class="timeline-left">
+                            <div class="hh">7:12 am(UTC+11:00)</div>
+                        </div>
+                        <div class="triangle-icon"><i class="ri-triangle-line"></i></div>
+                        <div class="line-top"></div>
+                        <div class="line-bottom"></div>
+                        <div class="timeline-right">
+                            <div class="content">
+                                <strong>Arrived at DHL Delivery Facility SYDNEY - AUSTRALIA</strong>
+                                <p>SYDNEY - AUSTRALIA</p>
+                                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item" style="margin-top: -2rem;">
+                        <div class="timeline-left">
+                            <div class="hh">7:12 am(UTC+11:00)</div>
+                        </div>
+                        <div class="triangle-icon"><i class="ri-triangle-line"></i></div>
+                        <div class="line-top"></div>
+                        <div class="line-bottom"></div>
+                        <div class="timeline-right">
+                            <div class="content">
+                                <strong>Shipment has departed from DHL facility SYDNEY - AUSTRALIA</strong>
+                                <p>SYDNEY - AUSTRALIA</p>
+                                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item" style="margin-top: -2rem;">
+                        <div class="timeline-left">
+                            <div class="hh">7:12 am(UTC+11:00)</div>
+                        </div>
+                        <div class="triangle-icon"><i class="ri-triangle-line"></i></div>
+                        <div class="line-top"></div>
+                        <div class="line-bottom"></div>
+                        <div class="timeline-right">
+                            <div class="content">
+                                <strong>Processed at SYDNEY - AUSTRALIA</strong>
+                                <p>SYDNEY - AUSTRALIA</p>
+                                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+                            </div>
+                        </div>
+                    </div>
+        
+                    <div class="timeline-item" style="margin-top: -2rem;">
+                        <div class="timeline-left">
+                            <div class="hh">7:12 am(UTC+11:00)</div>
+                        </div>
+                        <div class="triangle-icon"><i class="ri-triangle-line"></i></div>
+                        <div class="line-top"></div>
+                        <div class="line-bottom"></div>
+                        <div class="timeline-right">
+                            <div class="content">
+                                <strong>Clearance processing complete at SYDNEY - AUSTRALIA</strong>
+                                <p>SYDNEY - AUSTRALIA</p>
+                                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item" style="margin-top: -2rem;">
+                        <div class="timeline-left">
+                            <div class="hh">7:12 am(UTC+11:00)</div>
+                        </div>
+                        <div class="triangle-icon"><i class="ri-triangle-line"></i></div>
+                        <div class="line-top"></div>
+                        <div class="line-bottom"></div>
+                        <div class="timeline-right">
+                            <div class="content">
+                                <strong>Shipment has departed from DHL facility</strong>
+                                <p>SYDNEY - AUSTRALIA</p>
+                                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item" style="margin-top: -2rem;">
+                        <div class="timeline-left">
+                            <div class="hh">7:12 am(UTC+11:00)</div>
+                        </div>
+                        <div class="triangle-icon"><i class="ri-triangle-line"></i></div>
+                        <div class="line-top"></div>
+                        <div class="line-bottom"></div>
+                        <div class="timeline-right">
+                            <div class="content">
+                                <strong>Arrived at DHL Sort Facility SYDNEY - AUSTRALIA</strong>
+                                <p>SYDNEY - AUSTRALIA</p>
+                                <p>1 Piece ID: <a href="#">JD014600011960194051</a></p>
+                            </div>
+                        </div>
+                    </div> -->
+            
+                </div>
+        
+         
+      
+        
+            </div>      
+ 
+  
+</div>
